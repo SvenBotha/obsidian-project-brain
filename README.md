@@ -29,6 +29,32 @@ Rules for people and agents are in [AGENTS.md](AGENTS.md); allowed tags are in [
 
 1. Install Obsidian 1.15.1 or later and Git.
 2. Clone each client vault you work on, next to that client's code repos, and open it in Obsidian.
+3. Install the `handoff` skill once, from a clone of this template repo, so agents can use it in any code repo:
+
+   ```sh
+   git clone https://github.com/SvenBotha/obsidian-project-brain.git ~/git/obsidian-project-brain
+   mkdir -p ~/.agents/skills ~/.claude/skills
+   ln -s ~/git/obsidian-project-brain/.agents/skills/handoff ~/.agents/skills/handoff   # Codex, omp
+   ln -s ~/git/obsidian-project-brain/.agents/skills/handoff ~/.claude/skills/handoff   # Claude Code
+   ```
+
+   `git pull` in that clone updates the skill everywhere.
+
+## Connect a code repo
+
+Add these three lines to the code repo's `AGENTS.md` (create it if needed), with the vault's path relative to the code repo and the client's allowed providers:
+
+```markdown
+Project notes for this client live in the vault at `../acme-brain`. Read its AGENTS.md at session start.
+Allowed model providers for this client: Anthropic, OpenAI. If yours isn't listed, stop.
+At the end of every session, run the `handoff` skill.
+```
+
+Agents need permission to write outside the code repo:
+
+- **Claude Code:** start with `claude --add-dir ../acme-brain`, or add `"permissions": {"additionalDirectories": ["../acme-brain"]}` to the code repo's `.claude/settings.local.json`.
+- **Codex:** start with `codex --add-dir ../acme-brain`. Codex keeps `.git` read-only, so it asks for approval to commit the handoff.
+- **omp:** nothing to set.
 
 ## Tested with
 
