@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="960" height="600" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <!-- title bar -->
+  <rect width="960" height="36" rx="10" fill="#1e1e2e"/>
+  <rect y="26" width="960" height="10" fill="#1e1e2e"/>
+  <circle cx="20" cy="18" r="6" fill="#f38ba8"/><circle cx="40" cy="18" r="6" fill="#f9e2af"/><circle cx="60" cy="18" r="6" fill="#a6e3a1"/>
+  <text x="90" y="23" fill="#cdd6f4" font-weight="600">acme-logistics-brain</text>
+  <text x="250" y="23" fill="#9399b2">index.md</text>
+  <text x="790" y="23" fill="#a6e3a1">● synced · git 2 min ago</text>
+  <!-- file tree -->
+  <rect x="0" y="36" width="210" height="564" fill="#f5f5f7"/>
+  <g fill="#334155">
+    <text x="16" y="62" font-weight="700" fill="#0f172a">ACME-LOGISTICS-BRAIN</text>
+    <text x="16" y="88">▸ engagement</text>
+    <text x="16" y="110">▸ meetings</text>
+    <text x="16" y="132">▸ decisions</text>
+    <text x="16" y="154">▸ architecture</text>
+    <text x="16" y="176">▸ specs</text>
+    <text x="16" y="198">▸ code</text>
+    <text x="16" y="220">▸ testing</text>
+    <text x="16" y="242">▾ sessions</text>
+    <text x="34" y="264" fill="#475569">2026-12-07-route-api-dri…</text>
+    <text x="34" y="286" fill="#475569">2026-12-05-ops-portal-in…</text>
+    <text x="16" y="308">▸ notes</text>
+    <text x="16" y="330">▸ inbox</text>
+    <text x="16" y="352">▸ views</text>
+    <text x="16" y="374" fill="#94a3b8">▸ templates</text>
+    <text x="16" y="396">tags.md</text>
+    <rect x="8" y="410" width="194" height="26" rx="5" fill="#e0e7ff"/>
+    <text x="16" y="428" fill="#3730a3" font-weight="600">index.md</text>
+    <text x="16" y="452">AGENTS.md</text>
+  </g>
+  <!-- main pane -->
+  <text x="236" y="76" font-size="22" font-weight="700" fill="#0f172a">Acme Logistics · route planning rebuild</text>
+  <text x="236" y="100" fill="#64748b">Client: Acme Logistics · since 2026-10-01 · repos: route-api, ops-portal · models allowed: Anthropic, OpenAI</text>
+  <!-- stats -->
+  <g>
+    <rect x="236" y="116" width="160" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="250" y="140" fill="#64748b">Open decisions</text><text x="250" y="164" font-size="18" font-weight="700" fill="#b45309">3</text>
+    <rect x="408" y="116" width="160" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="422" y="140" fill="#64748b">Specs in progress</text><text x="422" y="164" font-size="18" font-weight="700" fill="#0f172a">2</text>
+    <rect x="580" y="116" width="160" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="594" y="140" fill="#64748b">Handoffs this week</text><text x="594" y="164" font-size="18" font-weight="700" fill="#0f172a">3</text>
+    <rect x="752" y="116" width="180" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="766" y="140" fill="#64748b">Last meeting</text><text x="766" y="164" font-weight="600" fill="#0f172a">Dec 4 · sprint review</text>
+  </g>
+  <!-- base view: recent handoffs -->
+  <text x="236" y="206" font-size="15" font-weight="700" fill="#0f172a">Recent handoffs</text>
+  <text x="372" y="206" fill="#94a3b8">views/handoffs.base · table</text>
+  <rect x="236" y="216" width="696" height="28" fill="#f1f5f9"/>
+  <g fill="#475569" font-weight="600">
+    <text x="246" y="235">Session</text><text x="486" y="235">Author</text><text x="626" y="235">Repo</text><text x="736" y="235">Decisions</text><text x="826" y="235">Open Qs</text>
+  </g>
+  <g fill="#0f172a">
+    <text x="246" y="266" fill="#4338ca">Dec 7 · auth flow for drivers</text><text x="486" y="266">agent/claude-code</text><text x="626" y="266">route-api</text><text x="736" y="266">2</text><text x="826" y="266" fill="#b45309">1</text>
+    <line x1="236" y1="276" x2="932" y2="276" stroke="#e2e8f0"/>
+    <text x="246" y="298" fill="#4338ca">Dec 5 · invoice export</text><text x="486" y="298">agent/omp</text><text x="626" y="298">ops-portal</text><text x="736" y="298">1</text><text x="826" y="298">0</text>
+    <line x1="236" y1="308" x2="932" y2="308" stroke="#e2e8f0"/>
+    <text x="246" y="330" fill="#4338ca">Dec 4 · map tiles caching</text><text x="486" y="330">human/sven</text><text x="626" y="330">route-api</text><text x="736" y="330">0</text><text x="826" y="330">2</text>
+  </g>
+  <!-- base view: open decisions -->
+  <text x="236" y="372" font-size="15" font-weight="700" fill="#0f172a">Open decisions</text>
+  <text x="362" y="372" fill="#94a3b8">views/decisions.base · status = proposed</text>
+  <rect x="236" y="382" width="696" height="28" fill="#f1f5f9"/>
+  <g fill="#475569" font-weight="600">
+    <text x="246" y="401">#</text><text x="286" y="401">Decision</text><text x="626" y="401">Raised in</text><text x="826" y="401">Status</text>
+  </g>
+  <g fill="#0f172a">
+    <text x="246" y="432">0007</text><text x="286" y="432" fill="#4338ca">Use client's Entra ID for driver login</text><text x="626" y="432" fill="#4338ca">Dec 7 handoff</text>
+    <rect x="822" y="418" width="78" height="20" rx="10" fill="#fef3c7"/><text x="832" y="432" fill="#92400e">proposed</text>
+    <line x1="236" y1="444" x2="932" y2="444" stroke="#e2e8f0"/>
+    <text x="246" y="466">0006</text><text x="286" y="466" fill="#4338ca">Precompute routes nightly, not on request</text><text x="626" y="466" fill="#4338ca">Sprint review Dec 4</text>
+    <rect x="822" y="452" width="78" height="20" rx="10" fill="#fef3c7"/><text x="832" y="466" fill="#92400e">proposed</text>
+    <line x1="236" y1="478" x2="932" y2="478" stroke="#e2e8f0"/>
+    <text x="246" y="500">0005</text><text x="286" y="500" fill="#4338ca">Postgres + PostGIS over a routing SaaS</text><text x="626" y="500" fill="#4338ca">Kick-off Oct 2</text>
+    <rect x="822" y="486" width="78" height="20" rx="10" fill="#fef3c7"/><text x="832" y="500" fill="#92400e">proposed</text>
+  </g>
+  <!-- links -->
+  <text x="236" y="542" font-size="15" font-weight="700" fill="#0f172a">Start here</text>
+  <g fill="#4338ca">
+    <text x="236" y="566">[[engagement/scope]]</text><text x="406" y="566">[[engagement/stakeholders]]</text><text x="616" y="566">[[architecture/system-overview]]</text>
+  </g>
+</svg>

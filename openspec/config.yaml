@@ -1,0 +1,39 @@
+schema: spec-driven
+
+context: |
+  Product: Obsidian project brain — One Obsidian template for a private vault per client, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one shared format, and Sven's own vault holds every client in one place.
+  Architecture: docs/architecture.md (AD-n decisions, P-n principles, conventions)
+  Principles:
+    P-1 Plain files are the product. Nothing lives only in a plugin, service or database.
+    P-2 One contract for note shape. The `templates/` folder defines each note type's properties; `AGENTS.md` lists the types and `tags.md` the tags. Nothing else redefines them.
+    P-3 Conventions over enforcement. Templates and instructions set the shape; nothing blocks a commit.
+    P-4 Only people accept decisions. Agents can write and edit notes, but record decisions as `proposed`.
+    P-5 Nothing crosses client boundaries. A client vault never refers into another client or into `Macintux.brain`. `Macintux.brain` may refer to clients.
+    P-6 Agent-neutral. `AGENTS.md` and Agent Skills are the source; tool-specific files only point to them.
+    P-7 Add a part only when its trigger fires (architecture §16).
+  Stack:
+    Editor: Obsidian desktop >= 1.15.1
+    Sync: Git + obsidian-git >= 2.44.0 (submodule support)
+    Views: Bases (core plugin)
+    Templates: Templates (core plugin)
+    Diagrams: Mermaid (native); Excalidraw plugin >= 2.29.4 with compression off
+    Agent instructions: AGENTS.md + CLAUDE.md containing @AGENTS.md
+    Skill format: Agent Skills (agentskills.io)
+    Agents supported: Claude Code 2.1.337, Codex CLI 0.174.0, omp 19.4.8
+    Distribution: GitHub template repository (public)
+  There is no application code: deliverables are Markdown, YAML/JSON settings, .base files and one Agent Skill. "Tests" are reproducible checks run in a scratch vault.
+  Vault file and folder names (AGENTS.md, tags.md, templates/, sessions/ …) and note properties are the product's user-facing interface, so specs may name them.
+
+rules:
+  proposal:
+    - Name capabilities exactly as in the architecture's capability map
+    - State what is out of scope
+  specs:
+    - Observable behavior only; no library, class or file names
+    - Every requirement has at least one WHEN/THEN scenario
+    - Turn each correctness property from the capability map into a requirement or scenario
+  design:
+    - Link AD-n and ADRs instead of restating them; record only decisions new to this change
+  tasks:
+    - Group by component from the architecture's source tree seed
+    - Each task names the test that proves it
