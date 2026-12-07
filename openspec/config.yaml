@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Product: Obsidian project brain — One Obsidian template for a private vault per client, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one shared format, and Sven's own vault holds every client in one place.
+  Product: Obsidian project brain — One Obsidian template for a private vault per client, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one shared format, and the owner's own vault holds every client in one place.
   Architecture: docs/architecture.md (AD-n decisions, P-n principles, conventions)
   Principles:
     P-1 Plain files are the product. Nothing lives only in a plugin, service or database.

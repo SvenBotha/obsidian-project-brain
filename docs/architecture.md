@@ -4,7 +4,7 @@
 
 ## 1. Context and scope
 
-What and why: see [pitch.md](pitch.md). In short, there is one GitHub template for Obsidian vaults. Each client gets a private vault made from it, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one format. Sven's own vault, `Macintux.brain`, is made from the same template and holds every client vault as a Git submodule.
+What and why: see [pitch.md](pitch.md). In short, there is one GitHub template for Obsidian vaults. Each client gets a private vault made from it, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one format. The owner's own vault, `Macintux.brain`, is made from the same template and holds every client vault as a Git submodule.
 
 Scope is the **basic version** ([feasibility decisions](https://github.com/SvenBotha/.ideas/blob/2845d1cd380eb20e76a4be8751fef334910a06b7/ideas/2026-12-07-obsidian-project-brain/feasibility.md#decisions-sven-2026-12-07)):
 - a template repo with six note types, `AGENTS.md`, a `handoff` skill, a tag list, Bases views and shared Obsidian settings;
@@ -14,7 +14,7 @@ Nothing runs on a server; there is no code to deploy.
 
 ```mermaid
 flowchart LR
-  Sven(["Sven"])
+  Owner(["Owner"])
   Team(["Teammates<br/>(developers, consultants)"])
   Agents(["Coding agents<br/>Claude Code · Codex · omp"])
   subgraph Sys["Project brain"]
@@ -27,7 +27,7 @@ flowchart LR
   Code["Code repos<br/>(any owner)"]
   LLM["Model providers<br/>(per agent)"]
 
-  Sven --> Obs
+  Owner --> Obs
   Team --> Obs
   Obs <--> CV
   Obs <--> MB
@@ -48,7 +48,7 @@ Clients never get access (C-4).
 - Every client starts from the same structure and note formats.
 - Coding agents leave a handoff and proposed decisions after every session, in the client's vault.
 - People and agents find "why did we pick X?" from the home page or with grep.
-- Sven sees every client and his own notes in one vault.
+- The owner sees every client and his own notes in one vault.
 
 **Non-goals** (for now; see [§16](#16-deferred-and-open-questions)):
 - automated checks of note format;
@@ -67,7 +67,7 @@ Clients never get access (C-4).
 | Q-1 | The home page works | The latest handoffs and open decisions show on the client's `index.md`; this needs a correct `type` on every note |
 | Q-2 | Quick setup | A new client vault is usable in about 30 minutes, following its README |
 | Q-3 | Cheap handoffs | Writing a handoff takes an agent a few minutes at the end of a session |
-| Q-4 | Isolation | A client repo never contains another client's notes or Sven's personal notes or settings |
+| Q-4 | Isolation | A client repo never contains another client's notes or the owner's personal notes or settings |
 | Q-5 | No lock-in | Every note is plain Markdown that any editor reads |
 
 ## 4. Constraints and principles
@@ -76,7 +76,7 @@ Clients never get access (C-4).
 - C-1 Only code that is free to use.
 - C-2 Git is the only sync, on private GitHub repos; no server.
 - C-3 Obsidian desktop, free tier; no mobile.
-- C-4 One vault per client, used only by Sven's team; clients never get access.
+- C-4 One vault per client, used only by the owner's team; clients never get access.
 - C-5 Works with Claude Code, Codex and omp.
 - C-6 Basic version only; the deferred parts stay out (P-7).
 
@@ -91,7 +91,7 @@ Clients never get access (C-4).
 
 ## 5. Solution strategy
 
-- **Repos, not services.** The product is a template repository; each client vault is a copy (AD-1). Sven's vault is another copy that holds the client vaults as Git submodules ([ADR 0001](adr/0001-one-template-personal-vault-with-client-submodules.md)).
+- **Repos, not services.** The product is a template repository; each client vault is a copy (AD-1). The owner's vault is another copy that holds the client vaults as Git submodules ([ADR 0001](adr/0001-one-template-personal-vault-with-client-submodules.md)).
 - **Templates are the contract.** People insert them in Obsidian; agents copy them (AD-6). No checker ([ADR 0004](adr/0004-conventions-over-enforcement.md)).
 - **Nested-safe by construction.** Relative links and folder-scoped views work both when a client vault is opened alone and when it's inside `Macintux.brain` ([ADR 0003](adr/0003-relative-links-and-folder-scoped-views.md)).
 - **Agents reach the vault by a fixed relative path**, `../<client>-brain` next to each code repo ([ADR 0002](adr/0002-vault-at-sibling-path.md)).
@@ -126,7 +126,7 @@ flowchart TB
   subgraph MB["Macintux.brain (private)"]
     P["daily/ ideas/ notes/"]
     C["clients/&lt;client&gt;-brain (submodules)"]
-    MO[".obsidian/ Sven's settings"]
+    MO[".obsidian/ owner's settings"]
   end
   U["User-level skill install<br/>~/.agents/skills · ~/.claude/skills"]
   Tpl -- "Use this template" --> CV
@@ -144,7 +144,7 @@ flowchart TB
 | `handoff` skill | Writes the end-of-session handoff and proposed decisions, then commits and pushes the vault |
 | `views/*.base` | Handoffs, open decisions and specs, limited to the vault's own folder |
 | `.obsidian/` (shared) | Core plugins, obsidian-git, Excalidraw with compression off, relative link format; personal files git-ignored |
-| `Macintux.brain` | Sven's vault: personal folders, client submodules, his own settings, a home page across clients |
+| `Macintux.brain` | The owner's vault: personal folders, client submodules, his own settings, a home page across clients |
 | User-level install | Symlinks so the `handoff` skill works from any code repo |
 
 **Source tree seed**
@@ -171,7 +171,7 @@ obsidian-project-brain/ → <client>-brain/      (same tree; client notes fill t
 Macintux.brain/
   (the same tree, made once from the template) + daily/  ideas/
   clients/<client>-brain/   Git submodules
-  .obsidian/           Sven's own settings, committed
+  .obsidian/           the owner's own settings, committed
 ```
 
 ## 7. Runtime view
@@ -180,7 +180,7 @@ Macintux.brain/
 
 ```mermaid
 sequenceDiagram
-  actor S as Sven
+  actor S as Owner
   participant GH as GitHub
   participant CV as acme-brain
   participant MB as Macintux.brain
@@ -208,11 +208,11 @@ sequenceDiagram
   AG->>GH: git push (on rejection: pull --rebase, retry once, else report)
 ```
 
-**F3. Sven's overview**
+**F3. The owner's overview**
 
 ```mermaid
 sequenceDiagram
-  actor S as Sven
+  actor S as Owner
   participant O as Obsidian (Macintux.brain)
   participant G as obsidian-git
   participant GH as GitHub
@@ -302,7 +302,7 @@ At the end of every session, run the `handoff` skill.
 - **New machine (once):**
   - install Obsidian ≥ 1.15.1 and Git;
   - clone the template repo (e.g. `~/git/obsidian-project-brain`) and link the skill from it at user level: `ln -s ~/git/obsidian-project-brain/.agents/skills/handoff ~/.agents/skills/handoff` (Codex, omp) and the same target at `~/.claude/skills/handoff` (Claude Code). Paths from [Claude Code skills](https://code.claude.com/docs/en/skills), [Codex skills](https://learn.chatgpt.com/docs/build-skills.md), [omp skills](https://github.com/can1357/oh-my-pi/blob/main/docs/skills.md);
-  - Sven only: clone `Macintux.brain` with `--recurse-submodules`, then put every submodule on its branch: `git submodule foreach 'git switch main && git branch -u origin/main'`.
+  - Owner only: clone `Macintux.brain` with `--recurse-submodules`, then put every submodule on its branch: `git submodule foreach 'git switch main && git branch -u origin/main'`.
 - **Write access to the vault from a code repo:**
   - Claude Code: `claude --add-dir ../acme-brain`, or `"permissions": {"additionalDirectories": ["../acme-brain"]}` in the code repo's `.claude/settings.local.json` ([permissions](https://code.claude.com/docs/en/permissions)).
   - Codex: `--add-dir ../acme-brain` or `writable_roots`. `.git` stays read-only inside writable roots, so the vault commit asks for approval ([approvals](https://learn.chatgpt.com/docs/agent-approvals-security.md)).
@@ -321,14 +321,14 @@ At the end of every session, run the `handoff` skill.
 
 | ID | Decision | Binds | Prevents | ADR |
 |---|---|---|---|---|
-| AD-1 | One template. Each client gets a private repo made from it; `Macintux.brain` is made from it once and holds client vaults as Git submodules under `clients/` | template, client vaults, Macintux.brain | Diverging note formats; client notes stored in Sven's repo | [0001](adr/0001-one-template-personal-vault-with-client-submodules.md) |
+| AD-1 | One template. Each client gets a private repo made from it; `Macintux.brain` is made from it once and holds client vaults as Git submodules under `clients/` | template, client vaults, Macintux.brain | Diverging note formats; client notes stored in the owner's repo | [0001](adr/0001-one-template-personal-vault-with-client-submodules.md) |
 | AD-2 | `AGENTS.md` is canonical; `CLAUDE.md` contains only `@AGENTS.md` | template, Macintux.brain | Per-tool instruction files drifting apart | — |
 | AD-3 | The `handoff` skill follows Agent Skills at `.agents/skills/handoff/`, with a `.claude/skills/handoff` symlink, and is installed once per machine via user-level symlinks into a clone of the template repo | skill, machine setup | Three copies of the skill; skills missing when the agent runs in a code repo; one client's vault changing the skill for every client | — |
 | AD-4 | *Withdrawn (gate 3):* warn-only pre-commit hook | — | — | — |
 | AD-5 | Minimum versions: Obsidian 1.15.1, obsidian-git 2.44.0 | setup | Features (Bases, submodule sync) missing on old installs | — |
 | AD-6 | `templates/` is the note contract; `AGENTS.md` lists the six types in one table; `tags.md` lists the allowed tags | templates, AGENTS.md, skill, views | Agents inventing properties or tags; a second contract file drifting from the templates | — |
 | AD-7 | *Withdrawn (gate 3):* the check's runtime | — | — | — |
-| AD-8 | Agents reach the vault by a relative path written in the code repo's `AGENTS.md`, `../<client>-brain` by default. On Sven's machine this is a symlink into `Macintux.brain/clients/`; teammates use a clone | skill, code-repo snippet, machine setup | Each agent or person choosing a different place; vault content added to client code repos | [0002](adr/0002-vault-at-sibling-path.md) |
+| AD-8 | Agents reach the vault by a relative path written in the code repo's `AGENTS.md`, `../<client>-brain` by default. On the owner's machine this is a symlink into `Macintux.brain/clients/`; teammates use a clone | skill, code-repo snippet, machine setup | Each agent or person choosing a different place; vault content added to client code repos | [0002](adr/0002-vault-at-sibling-path.md) |
 | AD-9 | Links are relative (`newLinkFormat: "relative"`), and filenames carry a date or number | templates, settings, skill | Links that break when a client vault is opened alone or nested | [0003](adr/0003-relative-links-and-folder-scoped-views.md) |
 | AD-10 | Views filter on `file.inFolder(this.file.folder)`. If the nesting check fails, fall back to a `client` property on every note | views, templates | One client's home page listing every client's notes inside `Macintux.brain` | [0003](adr/0003-relative-links-and-folder-scoped-views.md) |
 | AD-11 | No automated format check in the basic version | template | Blocking or restricting people and agents | [0004](adr/0004-conventions-over-enforcement.md) |
@@ -381,7 +381,7 @@ At the end of every session, run the `handoff` skill.
 | `obsidian-settings` | template | AD-5, AD-9, P-1, Q-4 | Shared core plugins, obsidian-git, Excalidraw uncompressed, relative links; personal files git-ignored | For any client repo, no personal settings file is tracked |
 | `vault-views` | template | AD-10, P-5, Q-1 | Handoff, open-decision and spec views limited to the vault's folder | For any client vault, opened alone or inside `Macintux.brain`, its home page lists only that client's notes |
 | `session-handoff` | skill | AD-3, AD-8, AD-13, AD-14, AD-15, P-4 | Handoff note plus proposed decisions; one commit of its own files, pull, push; user-level install from the template repo; the code-repo snippet; per-tool write access | For any session, exactly one handoff note is written; no agent-written decision has `status: accepted`; every link stays inside the vault; for any two decisions in a vault after a push, their numbers differ |
-| `personal-vault` | Macintux.brain | AD-1, AD-10, P-5 | Made from the template; `daily/`, `ideas/`, `notes/`; clients as submodules; a home page across clients; Sven's settings | For any added client, its notes appear on Sven's home page, and edits there are pushed to the client's repo |
+| `personal-vault` | Macintux.brain | AD-1, AD-10, P-5 | Made from the template; `daily/`, `ideas/`, `notes/`; clients as submodules; a home page across clients; the owner's settings | For any added client, its notes appear on the owner's home page, and edits there are pushed to the client's repo |
 
 ### Build slices
 
@@ -394,7 +394,7 @@ At the end of every session, run the `handoff` skill.
 
 ## 15. Risks and technical debt
 
-- **[Agents drift from the conventions with no check]** → Templates, `AGENTS.md` and the `handoff` skill carry the rules; Sven spots problems as notes missing from views. Trigger for a check: [§16](#16-deferred-and-open-questions).
+- **[Agents drift from the conventions with no check]** → Templates, `AGENTS.md` and the `handoff` skill carry the rules; the owner spots problems as notes missing from views. Trigger for a check: [§16](#16-deferred-and-open-questions).
 - **[Nested vaults misbehave]** Obsidian: "we recommend that you don't create vaults within vaults. Links may not be updated correctly" ([docs](https://github.com/obsidianmd/obsidian-help/blob/master/en/Files%20and%20folders/How%20Obsidian%20stores%20data.md)) → relative links and folder-scoped views (AD-9, AD-10). The nesting check in slice 2 runs before slice 4. Two fallbacks: if only the views leak across clients, add the `client` property (AD-10); if links or submodule sync fail, `Macintux.brain` becomes a separate vault without the clients ([ADR 0001](adr/0001-one-template-personal-vault-with-client-submodules.md)).
 - **[`file.inFolder(this.file.folder)` at the vault root]** Untested when the embedding note is at the root of a vault opened alone → slice 2 checks it; the fallback is a `client` property (AD-10).
 - **[Unpushed submodule pointers]** obsidian-git can commit a parent pointer to a submodule commit not yet pushed ([#581](https://github.com/Vinzent03/obsidian-git/issues/581)) → keep "push" on in obsidian-git; affects only `Macintux.brain`.
@@ -412,7 +412,7 @@ At the end of every session, run the `handoff` skill.
 
 | Item | Why deferred | Revisit when |
 |---|---|---|
-| A format check (script or hook) | Sven: keep it simple, don't restrict (gate 2-3) | Notes regularly go missing from views because of wrong properties or tags |
+| A format check (script or hook) | Owner: keep it simple, don't restrict (gate 2-3) | Notes regularly go missing from views because of wrong properties or tags |
 | Copier and template updates | One or two vaults don't need it | Several client vaults exist and the template keeps changing |
 | More note types (`person`, `code-doc`, `test-plan`, `test-run`, `diagram`) | `note` with a `topic/…` tag covers them | Those notes get hard to find |
 | Notetaker and meeting importer | Meetings are typed or pasted by hand | Doing that becomes a chore |
@@ -438,7 +438,7 @@ Run 2026-12-07.
 | Item | Covered by |
 |---|---|
 | Private vault per client from one template | AD-1, AD-12, `vault-layout` |
-| Sven's vault with every client | AD-1, `personal-vault`, ADR 0001 |
+| The owner's vault with every client | AD-1, `personal-vault`, ADR 0001 |
 | Handoff after every session | AD-3, AD-8, AD-13, `session-handoff` |
 | Decisions, proposed and accepted | P-4, AD-14, §8, §13 |
 | Meetings typed or pasted | `note-templates` (`meeting`) |
@@ -471,7 +471,7 @@ No gaps.
 
 | Violation | Why needed | Simpler alternative rejected because |
 |---|---|---|
-| AD-1 nests client vaults inside `Macintux.brain`, against Obsidian's advice | Sven wants everything in one place | A separate personal vault isn't one place; it remains the fallback |
+| AD-1 nests client vaults inside `Macintux.brain`, against Obsidian's advice | The owner wants everything in one place | A separate personal vault isn't one place; it remains the fallback |
 
 **4. Adversarial review** (a subagent reading only this file and `adr/`). Five divergences found, all fixed:
 - the allowed providers were read too late → AD-15, MUST 1, the 3-line snippet;
@@ -497,7 +497,7 @@ Two weaker findings were also fixed:
 - Critical gaps: none.
 - Important, settled in build slices 2 and 3:
   - `file.inFolder(this.file.folder)` at a vault root;
-  - agent write access through Sven's symlink.
+  - agent write access through the owner's symlink.
 - Nice-to-have: which engagement to trial first.
 
 **Ready for `/idea-spec`.**
@@ -508,7 +508,7 @@ Two weaker findings were also fixed:
 |---|---|
 | Vault | A folder Obsidian opens; here, always a Git repo |
 | Client vault | `<client>-brain`: one private repo per client, made from the template |
-| `Macintux.brain` | Sven's private vault, holding his notes and every client vault as a submodule |
+| `Macintux.brain` | The owner's private vault, holding his notes and every client vault as a submodule |
 | Template repo | `obsidian-project-brain`, the public GitHub template every vault is made from |
 | Handoff | The note an agent writes at the end of a coding session: what changed, decisions, open questions, next |
 | Decision | A MADR-style note; agents write it as `proposed`, people accept it |

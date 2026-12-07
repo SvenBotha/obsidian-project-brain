@@ -1,6 +1,6 @@
 # Developing the Obsidian project brain template
 
-One Obsidian template for a private vault per client, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one shared format, and Sven's own vault holds every client in one place.
+One Obsidian template for a private vault per client, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one shared format, and the owner's own vault holds every client in one place.
 
 This repo **is** the template: every file in it is copied into each new client vault by "Use this template". The root `AGENTS.md` is the vault's own rules file (a deliverable); these are the rules for building the template, kept here while the plan (`openspec/`, `docs/`) is in the repo.
 

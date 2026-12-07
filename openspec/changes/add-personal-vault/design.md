@@ -18,7 +18,7 @@ obsidian-git updates submodules on commit-and-sync and pull when the option is o
 - One window for everything; edits flow to the right repo.
 
 **Non-Goals:**
-- Making `Macintux.brain` usable by anyone but Sven.
+- Making `Macintux.brain` usable by anyone but the owner.
 
 ## Decisions
 

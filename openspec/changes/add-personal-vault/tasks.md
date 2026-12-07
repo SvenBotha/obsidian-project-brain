@@ -10,7 +10,7 @@
 
 ## 2. Settings
 
-- [ ] 2.1 Commit Sven's hotkeys, theme and personal plugins, keeping the template's link and Excalidraw keys unchanged. Verify a theme change while viewing a client folder leaves `git status` clean in that client submodule
+- [ ] 2.1 Commit the owner's hotkeys, theme and personal plugins, keeping the template's link and Excalidraw keys unchanged. Verify a theme change while viewing a client folder leaves `git status` clean in that client submodule
 - [ ] 2.2 Turn on obsidian-git's "update submodules". Verify the setting is committed in `.obsidian/plugins/obsidian-git/data.json`
 
 ## 3. Clients

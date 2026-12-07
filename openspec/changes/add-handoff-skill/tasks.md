@@ -24,4 +24,4 @@
 ## 4. Cross-tool and symlink checks
 
 - [ ] 4.1 Run the same short session end in Claude Code, Codex and omp. Verify the three handoffs differ only in `author` and `model`, and each took about five minutes or less
-- [ ] 4.2 Repeat 3.1 through a symlinked `../<client>-brain` pointing elsewhere (as on Sven's machine). Verify each tool writes and commits; if a tool refuses, document granting the real path and re-verify
+- [ ] 4.2 Repeat 3.1 through a symlinked `../<client>-brain` pointing elsewhere (as on the owner's machine). Verify each tool writes and commits; if a tool refuses, document granting the real path and re-verify

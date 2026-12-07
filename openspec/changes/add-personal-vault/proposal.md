@@ -2,21 +2,21 @@
 
 ## Why
 
-Sven works across many clients and wants one place for everything: his own notes and every client's vault, under his own Obsidian settings, without client notes leaking into his repo or his notes into theirs. Build slice 4. It depends on the nesting check in `add-home-views`.
+The owner works across many clients and wants one place for everything: his own notes and every client's vault, under his own Obsidian settings, without client notes leaking into his repo or his notes into theirs. Build slice 4. It depends on the nesting check in `add-home-views`.
 
 ## What Changes
 
 - A private repo, `Macintux.brain`, made once from the template, with personal folders (`daily/`, `ideas/`, `notes/`).
 - Client vaults added as Git submodules under `clients/<client>-brain`, synced by obsidian-git.
 - A home page with views across all clients.
-- Sven's own Obsidian settings committed in this repo only.
+- The owner's own Obsidian settings committed in this repo only.
 - A personal `AGENTS.md` that tells agents to work inside one client folder at a time.
 - Steps for adding a client, for linking `../<client>-brain` next to code repos, and for setting up a new machine.
 
 ## Capabilities
 
 ### New Capabilities
-- `personal-vault`: Sven's single vault holding his notes and every client vault, synced both ways.
+- `personal-vault`: the owner's single vault holding his notes and every client vault, synced both ways.
 
 ### Modified Capabilities
 

@@ -2,16 +2,16 @@
 
 - Status: accepted
 - Date: 2026-12-07
-- Decided by: Sven (proposed by Claude, omp)
+- Decided by: owner (proposed by Claude, omp)
 - Binds: template, handoff skill · Implements: AD-11 (withdraws AD-4, AD-7)
 
 ## Context and problem
 
-Notes need a correct `type`, `author` and `created` for the home-page views to work. Exploration proposed a checker; refinement narrowed it to a blocking pre-commit hook. In the Architect stage Sven found that too restrictive.
+Notes need a correct `type`, `author` and `created` for the home-page views to work. Exploration proposed a checker; refinement narrowed it to a blocking pre-commit hook. In the Architect stage the owner found that too restrictive.
 
 ## Decision drivers
 
-- Keep the basic version simple and unrestrictive (Sven, gates 2-3).
+- Keep the basic version simple and unrestrictive (owner, gates 2-3).
 - The views (Q-1) rely on correct properties.
 - Codex already needs an approval for every vault commit, so a hook would add friction on top.
 
@@ -23,7 +23,7 @@ Notes need a correct `type`, `author` and `created` for the home-page views to w
 
 ## Decision
 
-Chosen: option 3, because Sven asked for the simplest version and the deferred-items table records when to add a check.
+Chosen: option 3, because the owner asked for the simplest version and the deferred-items table records when to add a check.
 
 ## Consequences
 

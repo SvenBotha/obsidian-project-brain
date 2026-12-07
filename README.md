@@ -1,6 +1,6 @@
 # obsidian-project-brain
 
-One Obsidian template for a private vault per client, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one shared format, and Sven's own vault holds every client in one place.
+One Obsidian template for a private vault per client, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one shared format, and the owner's own vault holds every client in one place.
 
 > **Being built.** Don't create a client vault from this template yet: the build plan (`openspec/`, `docs/`) is still in the repo and would be copied into the vault. Building it: see [docs/DEVELOPING.md](docs/DEVELOPING.md).
 

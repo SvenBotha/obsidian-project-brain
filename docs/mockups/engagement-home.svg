@@ -56,7 +56,7 @@
     <line x1="236" y1="276" x2="932" y2="276" stroke="#e2e8f0"/>
     <text x="246" y="298" fill="#4338ca">Dec 5 · invoice export</text><text x="486" y="298">agent/omp</text><text x="626" y="298">ops-portal</text><text x="736" y="298">1</text><text x="826" y="298">0</text>
     <line x1="236" y1="308" x2="932" y2="308" stroke="#e2e8f0"/>
-    <text x="246" y="330" fill="#4338ca">Dec 4 · map tiles caching</text><text x="486" y="330">human/sven</text><text x="626" y="330">route-api</text><text x="736" y="330">0</text><text x="826" y="330">2</text>
+    <text x="246" y="330" fill="#4338ca">Dec 4 · map tiles caching</text><text x="486" y="330">human/owner</text><text x="626" y="330">route-api</text><text x="736" y="330">0</text><text x="826" y="330">2</text>
   </g>
   <!-- base view: open decisions -->
   <text x="236" y="372" font-size="15" font-weight="700" fill="#0f172a">Open decisions</text>

@@ -2,12 +2,12 @@
 
 - Status: accepted
 - Date: 2026-12-07
-- Decided by: Sven (proposed by Claude, omp)
+- Decided by: owner (proposed by Claude, omp)
 - Binds: templates, shared settings, handoff skill, views · Implements: AD-9, AD-10
 
 ## Context and problem
 
-A client vault is opened in two ways: alone by teammates, and nested under `Macintux.brain/clients/` by Sven. Vault-root paths differ between the two. Links and views must work in both.
+A client vault is opened in two ways: alone by teammates, and nested under `Macintux.brain/clients/` by the owner. Vault-root paths differ between the two. Links and views must work in both.
 
 ## Decision drivers
 

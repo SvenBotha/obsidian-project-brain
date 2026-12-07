@@ -12,7 +12,7 @@ Record what this session did in the client's vault: one handoff note, one propos
 1. Read the code repo's `AGENTS.md`. Find the line `Project notes for this client live in the vault at \`<path>\``. The path is relative to the code repo.
 2. If there's no such line, ask the user for the vault path. Don't guess.
 3. Stop and write nothing if:
-   - the path doesn't exist or isn't a Git repo → tell the user to clone the client vault there (or, on Sven's machine, link it: `ln -s ~/Macintux.brain/clients/<client>-brain <path>`);
+   - the path doesn't exist or isn't a Git repo → tell the user to clone the client vault there (or, on the owner's machine, link it: `ln -s ~/Macintux.brain/clients/<client>-brain <path>`);
    - `git -C <vault> symbolic-ref -q HEAD` fails (detached HEAD) → tell the user to run `git -C <vault> switch main`.
 4. If writing into the vault is refused, tell the user how to allow it, then stop:
    - Claude Code: start with `claude --add-dir <path>`, or add `"permissions": {"additionalDirectories": ["<path>"]}` to the code repo's `.claude/settings.local.json`;
@@ -38,7 +38,7 @@ Record what this session did in the client's vault: one handoff note, one propos
 4. Fill the four sections, briefly and concretely:
    - **What changed:** files, behaviour, tests (with results);
    - **Decisions:** one line per decision, each linking its decision note;
-   - **Open questions:** each marked with who it needs: Sven, the team or the client;
+   - **Open questions:** each marked with who it needs: the owner, the team or the client;
    - **Next:** what the next session should start with.
 5. Tags: only tags listed in `tags.md`. Add `repo/<repo>` if it's listed. If it isn't, add it to `tags.md` under "Repos" with a one-line meaning, then use it.
 

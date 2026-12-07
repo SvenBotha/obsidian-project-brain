@@ -41,6 +41,6 @@ Skill paths: Claude Code reads `.claude/skills` and `~/.claude/skills` ([docs](h
 
 ## Risks / Trade-offs
 
-- [Tools refuse writes through Sven's symlink] → test with each tool; if one refuses, document granting the real path `Macintux.brain/clients/<client>-brain` instead.
+- [Tools refuse writes through the owner's symlink] → test with each tool; if one refuses, document granting the real path `Macintux.brain/clients/<client>-brain` instead.
 - [Agents misjudge their own provider] → the provider line names providers plainly ("Anthropic, OpenAI"); a person can also check `model` on each handoff.
 - [Skill behaviour differs between tools] → task 4.1 compares outputs from all three tools on the same session.
