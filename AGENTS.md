@@ -1,30 +1,43 @@
-# AGENTS.md: building the Obsidian project brain template
+# AGENTS.md: rules for this vault
 
-One Obsidian template for a private vault per client, where the team and its coding agents keep meetings, decisions, specs and session handoffs in one shared format, and Sven's own vault holds every client in one place.
+This is a client vault: the team's and its coding agents' shared notes for one client. Notes are plain Markdown with YAML properties, read in Obsidian and synced with Git. These rules apply to every agent that reads or writes here.
 
-This repo **is** the template: every file in it is copied into each new client vault by "Use this template". While the template is being built, it also holds the plan. This file holds the build-time rules; change `add-vault-skeleton` (task 4.1) replaces it with the vault's own `AGENTS.md` and moves these rules to `docs/DEVELOPING.md`.
+## Client
 
-## Where things are
+- Client: CLIENT
+- Allowed model providers: PROVIDERS. If your provider isn't listed, stop and don't read or write anything else in this vault.
 
-- `docs/pitch.md`: what the product is and why.
-- `docs/architecture.md`: decisions `AD-n`, principles `P-n`, conventions (§13), source tree seed (§6), capability map (§14).
-- `docs/adr/`: decision records. Accepted ADRs are never edited; a change gets a new ADR.
-- `docs/ui.md`, `docs/mockups/`: what the vault looks like.
-- `openspec/`: the plan. `openspec/changes/` holds the four build changes; `openspec/specs/` fills as changes are archived.
+## Note types
 
-## Principles (from docs/architecture.md §4)
+Start every note from its template in `templates/`. The template is the contract: keep its properties, add no others.
 
-- **P-1 Plain files are the product.** Nothing lives only in a plugin, service or database.
-- **P-2 One contract for note shape.** The `templates/` folder defines each note type's properties; `AGENTS.md` lists the types and `tags.md` the tags. Nothing else redefines them.
-- **P-3 Conventions over enforcement.** Templates and instructions set the shape; nothing blocks a commit.
-- **P-4 Only people accept decisions.** Agents can write and edit notes, but record decisions as `proposed`.
-- **P-5 Nothing crosses client boundaries.** A client vault never refers into another client or into `Macintux.brain`. `Macintux.brain` may refer to clients.
-- **P-6 Agent-neutral.** `AGENTS.md` and Agent Skills are the source; tool-specific files only point to them.
-- **P-7 Add a part only when its trigger fires** (architecture §16).
+| Type | Folder | File name | Template |
+|---|---|---|---|
+| `engagement` | `engagement/` | `<name>.md` | `templates/engagement.md` |
+| `meeting` | `meetings/` | `YYYY-MM-DD-<topic>.md` | `templates/meeting.md` |
+| `decision` | `decisions/` | `NNNN-<title>.md` | `templates/decision.md` |
+| `handoff` | `sessions/` | `YYYY-MM-DD-<repo>-<topic>.md` | `templates/handoff.md` |
+| `spec` | `specs/` | `<openspec-change-id>.md` | `templates/spec.md` |
+| `note` | `architecture/`, `code/`, `testing/`, `notes/`, `engagement/` | `<title>.md` | `templates/note.md` |
 
-## All agents MUST (from docs/architecture.md §13; the vault rules this template implements, and the rules for any scratch vault you test in)
+`inbox/` is for unsorted captures; move them into a folder and a type when you can.
 
-1. At session start, read the vault's `AGENTS.md`, and stop if your model provider isn't allowed for this client.
+## Conventions
+
+- **File names:** kebab-case. A topic or title is 2–5 words. Decision numbers are four digits, the next free number *after pulling*, and the decision's `number` property repeats them (`0007`). If a handoff file name exists, add `-2`.
+- **Properties:** YAML, lowercase keys, `type`, `author`, `created` first, exactly as in the template.
+- **Authors:** `human/<github-username>` or `agent/<tool>` (`claude-code`, `codex`, `omp`). Agents also set `model`.
+- **Dates:** `YYYY-MM-DD`. Set `updated` when you edit a note.
+- **Links:** relative wikilinks inside this vault, e.g. `[[../decisions/0007-entra-id-driver-login]]`. Use Markdown URLs for code repos and OpenSpec changes. Never link to another client's vault or to a personal vault.
+- **Tags:** only tags listed in [tags.md](tags.md). To use a new one, add it there first.
+- **Decisions:** write them as `status: proposed`. Only a person sets `accepted` or `rejected`, and fills `decided-by`. A replacement is a new decision with `supersedes: [[../decisions/NNNN-…]]`; the old one becomes `superseded` only when a person accepts the new one. Don't delete notes.
+- **Secrets:** never put passwords, tokens or keys in a note. Say where they're kept instead.
+- **Commits:** stage only the files you wrote; one commit per handoff, `handoff(<repo>): <topic>`; then `git pull --rebase`, then push.
+- **Diagrams:** Mermaid inside notes. Excalidraw drawings go in `architecture/` and stay uncompressed.
+
+## All agents MUST
+
+1. At session start, read this file, and stop if your model provider isn't allowed for this client.
 2. Start every note from its template in `templates/`.
 3. Set `type`, `author` and `created` on every note.
 4. Use only tags from `tags.md`.
@@ -32,12 +45,7 @@ This repo **is** the template: every file in it is copied into each new client v
 6. Write decisions as `proposed`.
 7. End every coding session with the `handoff` skill.
 8. Never write secrets.
-9. In `Macintux.brain`, work inside one client folder at a time and follow that client's `AGENTS.md`, including its allowed model providers.
+9. In a personal vault that holds several clients, work inside one client folder at a time and follow that client's `AGENTS.md`.
 10. Commit only the files you wrote, never on a detached HEAD.
 
-## Workflow
-
-- Every feature or fix is an OpenSpec change: propose (`/openspec-propose`), apply (`/openspec-apply-change <id>`), archive (`/openspec-archive-change <id>`). Archiving merges the change's specs into `openspec/specs/`.
-- Build order: `add-vault-skeleton` → `add-home-views` (starts with the nesting check) → `add-handoff-skill` → `add-personal-vault`.
-- Never commit on `main`; one branch and PR per change.
-- **Keep the plan out of client vaults.** Don't create a client vault from this template while `openspec/` or `docs/` are in it. `add-personal-vault` task 1.4 deletes them after `Macintux.brain` is created. For later improvements, restore them from Git history, build the change, then delete them again.
+Building this template? Read [docs/DEVELOPING.md](docs/DEVELOPING.md). This line is removed when the build plan leaves the repo.
