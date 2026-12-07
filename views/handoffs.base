@@ -1,0 +1,27 @@
+filters:
+  and:
+    - type == "handoff"
+    - or:
+        - this.file.folder == "/"
+        - file.inFolder(this.file.folder)
+properties:
+  file.name:
+    displayName: Handoff
+  note.author:
+    displayName: Author
+  note.repo:
+    displayName: Repo
+  note.created:
+    displayName: Created
+views:
+  - type: table
+    name: Recent handoffs
+    limit: 10
+    order:
+      - file.name
+      - note.author
+      - note.repo
+      - note.created
+    sort:
+      - property: note.created
+        direction: DESC

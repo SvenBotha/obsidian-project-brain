@@ -17,11 +17,13 @@ See proposal.md for why. Binding: AD-9 and AD-10, [ADR 0003](../../../docs/adr/0
 
 - **One `.base` file per view** (`views/handoffs.base`, `views/decisions.base`, `views/specs.base`), embedded in `index.md` with `![[views/handoffs.base]]` and the like. *Alternative:* inline `base` code blocks in `index.md`; rejected because separate files can also be opened full-screen and reused.
 - **Scope filter:** each view's global filter is `file.inFolder(this.file.folder)` AND `type == "<type>"`. Because `index.md` sits at the vault root, `this.file.folder` is the vault root when opened alone and `clients/<client>-brain` when nested.
-- **Root-folder edge case:** opened alone, the root folder's path may be `/` or empty, and `file.inFolder` may not accept it. The nesting check tests this first. If it fails, apply the fallback for the opened-alone case: a `client` property added to every template, with views filtering `client == this.client`. That needs a property added to `note-templates` in a follow-up change.
-- **Nesting check as the first task**, using throwaway vaults outside the template repo, so a failure changes the plan before any view is committed.
+- **Root-folder edge case:** a vault's root folder reports `file.folder == "/"` (as seen in published `.base` files, e.g. [vaultcms](https://github.com/davidvkimball/vaultcms/blob/main/_bases/Home.base)). Rather than depend on `file.inFolder("/")`, each view's scope is `this.file.folder == "/"` OR `file.inFolder(this.file.folder)`: everything when the home page sits at a vault root, only the client folder when nested. If even this fails, apply the fallback: a `client` property added to every template, with views filtering `client == this.client`, through a follow-up change to `note-templates`.
+- **Embeds must resolve inside the client folder:** `![[views/handoffs.base]]` written in `clients/acme-brain/index.md` must resolve to `clients/acme-brain/views/…`, not the outer vault's `views/`. The nesting check confirms it; if it doesn't, the fallback is inline `base` code blocks in `index.md` (no path to resolve).
+- **Nesting check after the views are written:** the views are written first so the check exercises the real files. The scratch setup is built outside the repo and nothing here depends on the result except `add-personal-vault`.
 
 ## Risks / Trade-offs
 
 - [The folder filter fails at the root] → fallback to the `client` property, through a follow-up change to `note-templates`.
 - [Links break when nested] → per ADR 0001, `Macintux.brain` becomes a separate vault; client vaults are unaffected.
 - [Bases syntax changes in a later Obsidian release] → pin the tested Obsidian version in the README (AD-5).
+- [Opening a `.base` file on its own (not embedded) scopes it to `views/`, so it shows nothing] → the views are meant to be embedded; `index.md` is the way in.

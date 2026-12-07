@@ -1,0 +1,27 @@
+filters:
+  and:
+    - type == "spec"
+    - stage != "archived"
+    - or:
+        - this.file.folder == "/"
+        - file.inFolder(this.file.folder)
+properties:
+  file.name:
+    displayName: Spec
+  note.repo:
+    displayName: Repo
+  note.change:
+    displayName: OpenSpec change
+  note.stage:
+    displayName: Stage
+views:
+  - type: table
+    name: Active specs
+    order:
+      - file.name
+      - note.repo
+      - note.change
+      - note.stage
+    sort:
+      - property: note.created
+        direction: DESC

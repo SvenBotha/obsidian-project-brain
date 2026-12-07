@@ -1,0 +1,27 @@
+filters:
+  and:
+    - type == "decision"
+    - status == "proposed"
+    - or:
+        - this.file.folder == "/"
+        - file.inFolder(this.file.folder)
+properties:
+  note.number:
+    displayName: "#"
+  file.name:
+    displayName: Decision
+  note.related:
+    displayName: Raised in
+  note.status:
+    displayName: Status
+views:
+  - type: table
+    name: Open decisions
+    order:
+      - note.number
+      - file.name
+      - note.related
+      - note.status
+    sort:
+      - property: note.number
+        direction: ASC

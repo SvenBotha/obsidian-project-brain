@@ -29,3 +29,11 @@ Rules for people and agents are in [AGENTS.md](AGENTS.md); allowed tags are in [
 
 1. Install Obsidian 1.15.1 or later and Git.
 2. Clone each client vault you work on, next to that client's code repos, and open it in Obsidian.
+
+## Tested with
+
+| Check | Obsidian version | Result |
+|---|---|---|
+| Client home page lists only its own notes, opened alone | — | not yet run |
+| Client home page lists only its own notes, nested in another vault | — | not yet run |
+| Relative links resolve both nested and alone | — | not yet run |
